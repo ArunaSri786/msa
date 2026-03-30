@@ -1,0 +1,27 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: product-service
+              uri: http://product-service:8081
+              predicates:
+                - Path=/api/products,/api/products/**
+            - id: inventory-service
+              uri: http://inventory-service:8082
+              predicates:
+                - Path=/api/inventory,/api/inventory/**
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+# TEST-CHANGE-123
